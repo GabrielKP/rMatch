@@ -29,12 +29,12 @@ class MatcherCuda(MatcherBase):
         max_retries: int | None = None,
         # gpu params, see https://docs.vllm.ai/en/v0.8.0/api/offline_inference/llm.html#vllm.LLM
         tensor_parallel_size: int | None = None,  # number of GPUs to shard across
-        gpu_memory_utilization: float = 0.90,
+        gpu_memory_utilization: float = 1.0,
     ):
         super().__init__()
         assert window_size >= 0, "window_size must be non-negative"
         self.window_size = window_size
-        self.max_new_tokens = max_new_tokens or 8192
+        self.max_new_tokens = max_new_tokens or 2048
         self.max_retries = max_retries or 1
         self.model_name = model_name or "google/gemma-4-31B-it"
 
@@ -68,7 +68,7 @@ class MatcherCuda(MatcherBase):
         if max_model_len == "auto":
             self.max_model_len = None
         else:
-            self.max_model_len = max_model_len or 90000
+            self.max_model_len = max_model_len or 60000
         console.log(f"Max model length: {self.max_model_len}")
 
         hf_token = api_key or os.environ.get("HF_TOKEN")
