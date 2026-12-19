@@ -371,7 +371,7 @@ def evaluate(
     model_name = getattr(matcher, "model_name", None)
 
     output_dir = (
-        Path("data")
+        Path("outputs")
         / "eval"
         / eval_param_str(
             repeat_reliability=repeat_reliability,
